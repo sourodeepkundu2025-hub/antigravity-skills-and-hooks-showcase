@@ -1,0 +1,134 @@
+{
+  "contract_version": "2.0",
+  "statuses": ["pending", "ready", "in_progress", "passed", "failed", "blocked", "waived"],
+  "template_profiles": {
+    "generic-idf": "template_profiles/generic_idf.json"
+  },
+  "quality_defaults": {
+    "minimum_verified_literature": 6,
+    "minimum_verified_patents": 3,
+    "minimum_structure_figures": 2,
+    "minimum_mechanism_figures": 1,
+    "minimum_result_figures": 2,
+    "minimum_audit_figures": 1,
+    "minimum_image_width_px": 1000,
+    "minimum_image_height_px": 600,
+    "maximum_trl_without_relevant_environment_evidence": 4,
+    "require_full_notebook_execution": true,
+    "require_render_pass": true
+  },
+  "tasks": [
+    {
+      "id": "intake",
+      "owner": "intake-evidence-curator",
+      "depends_on": [],
+      "required_outputs": ["state/intake_manifest.json"],
+      "gate": "Inputs, requested outcome, domain, jurisdiction, evidence classes, and limitations are registered."
+    },
+    {
+      "id": "source-extraction",
+      "owner": "intake-evidence-curator",
+      "depends_on": ["intake"],
+      "required_outputs": ["analysis/source_digest.md", "evidence/source_inventory.json"],
+      "gate": "Every supplied file is inventoried, hashed, extracted where possible, and assigned a stable source ID."
+    },
+    {
+      "id": "template-lock",
+      "owner": "mental-map-creator",
+      "depends_on": ["intake"],
+      "required_outputs": ["state/template_lock.json"],
+      "gate": "Canonical template/profile, version, source names, and fingerprints are frozen before drafting."
+    },
+    {
+      "id": "mental-map",
+      "owner": "mental-map-creator",
+      "depends_on": ["source-extraction", "template-lock"],
+      "required_outputs": ["analysis/patent_mental_map.md"],
+      "gate": "Every required template section is mapped to source content, missing information, figures, tables, and overclaim risks."
+    },
+    {
+      "id": "invention-architecture",
+      "owner": "invention-architect",
+      "depends_on": ["mental-map"],
+      "required_outputs": ["analysis/invention_architecture.md", "evidence/claim_ledger.json"],
+      "gate": "Problem, mechanism, modules, interfaces, data/control flows, variants, and candidate claim units are technically concrete."
+    },
+    {
+      "id": "literature-research",
+      "owner": "deep-researcher",
+      "depends_on": ["invention-architecture"],
+      "required_outputs": ["research/literature_matrix.json"],
+      "gate": "Sources are opened, primary where possible, URL-verified, and linked to claim IDs with limitations."
+    },
+    {
+      "id": "patent-search",
+      "owner": "patent-searcher",
+      "depends_on": ["invention-architecture"],
+      "required_outputs": ["research/prior_art_matrix.json"],
+      "gate": "Each patent/publication record is verified and its specific overlap and remaining gap are stated without legal conclusions."
+    },
+    {
+      "id": "validation-design",
+      "owner": "simulation-notebook-engineer",
+      "depends_on": ["invention-architecture", "literature-research", "patent-search"],
+      "required_outputs": ["validation/validation_plan.md", "evidence/result_registry.json"],
+      "gate": "Hypotheses, datasets, baselines, metrics, seeds, repetitions, ablations, robustness tests, and acceptance limits are preregistered."
+    },
+    {
+      "id": "simulation-execution",
+      "owner": "simulation-notebook-engineer",
+      "depends_on": ["validation-design"],
+      "required_outputs": ["validation/research_validation_notebook.ipynb", "validation/execution_report.json", "evidence/result_registry.json"],
+      "gate": "The notebook executes cleanly, regenerates registered tables/figures, and distinguishes measured, simulated, synthetic, and proposed evidence."
+    },
+    {
+      "id": "figure-plan",
+      "owner": "image-generator",
+      "depends_on": ["invention-architecture", "validation-design"],
+      "required_outputs": ["figures/figure_plan.md"],
+      "gate": "Every planned figure has one technical purpose, claim IDs, source data where applicable, and a distinct-view rationale."
+    },
+    {
+      "id": "figure-production",
+      "owner": "image-generator",
+      "depends_on": ["figure-plan", "simulation-execution"],
+      "required_outputs": ["figures/figure_registry.json"],
+      "gate": "All release figures are readable, non-duplicative, provenance-linked, captioned, and marked as visually reviewed."
+    },
+    {
+      "id": "draft-disclosure",
+      "owner": "patent-drafting-agent",
+      "depends_on": ["literature-research", "patent-search", "simulation-execution", "figure-production"],
+      "required_outputs": ["drafts/disclosure.docx"],
+      "gate": "The complete disclosure follows the frozen template and uses only supported or explicitly limited claims."
+    },
+    {
+      "id": "submission-readiness-audit",
+      "owner": "idf-b-submission-readiness-guardian",
+      "depends_on": ["draft-disclosure"],
+      "required_outputs": ["qa/submission_readiness_audit.json"],
+      "gate": "Visible prose, prior-art table schema, figure/caption integration, DOCX package hygiene, and metadata leakage checks pass before evidence audit."
+    },
+    {
+      "id": "evidence-audit",
+      "owner": "evidence-integrity-auditor",
+      "depends_on": ["submission-readiness-audit"],
+      "required_outputs": ["qa/evidence_audit.json"],
+      "gate": "Every material statement, result, prior-art gap, caption, and TRL assertion is traced or corrected."
+    },
+    {
+      "id": "document-qa",
+      "owner": "quality-reviewer",
+      "depends_on": ["evidence-audit"],
+      "required_outputs": ["qa/document_qa.json", "qa/render_status.json"],
+      "gate": "Structural, visual, privacy, filename, figure, table, and render checks pass against the frozen profile."
+    },
+    {
+      "id": "release-review",
+      "owner": "document-release-manager",
+      "depends_on": ["document-qa"],
+      "required_outputs": ["qa/release_review.json"],
+      "gate": "All mandatory tasks pass, blockers are closed, and only approved artifacts are listed."
+    }
+  ]
+}

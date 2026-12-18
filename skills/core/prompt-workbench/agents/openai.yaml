@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prompt Workbench"
+  short_description: "Grill weak prompts and return a copy-ready prompt"
+  default_prompt: "Use $prompt-workbench to improve this prompt and return only the finished prompt."

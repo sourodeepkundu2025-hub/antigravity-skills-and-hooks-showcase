@@ -1,0 +1,6 @@
+interface:
+  display_name: "Research Architecture Figures"
+  short_description: "Restrained, evidence-grounded journal diagrams"
+  default_prompt: "Use $research-architecture-figures to create a technically detailed journal-style figure grounded in the current paper and its actual evidence."
+policy:
+  allow_implicit_invocation: true

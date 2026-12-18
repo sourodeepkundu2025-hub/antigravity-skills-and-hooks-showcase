@@ -1,0 +1,4 @@
+interface:
+  display_name: "Repo LOC Navigator"
+  short_description: "Exact repo traversal and line evidence"
+  default_prompt: "Use $repo-loc-navigator to search codebases with exact file and line evidence."

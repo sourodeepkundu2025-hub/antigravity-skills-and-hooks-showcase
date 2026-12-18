@@ -1,0 +1,61 @@
+{
+  "profile_id": "generic-idf",
+  "profile_version": "2.0",
+  "canonical_sources": [
+    "generic_invention_disclosure_template.docx"
+  ],
+  "prohibited_template_sources": [],
+  "header_line": "INVENTION DISCLOSURE FORM",
+  "metadata_table": {
+    "rows": 3,
+    "columns": 3,
+    "values": [
+      ["Invention Disclosure Form (IDF)", "Document No.", "<DOC-ID>"],
+      ["Invention Disclosure Form (IDF)", "Issue No/Date", "<ISSUE-DATE>"],
+      ["Invention Disclosure Form (IDF)", "Revision", "0"]
+    ]
+  },
+  "style": {
+    "body_font": "Times New Roman",
+    "serif": true,
+    "body_alignment": "justified",
+    "heading_color": "000000",
+    "decorative_heading_bars": false,
+    "prior_art_table_borders": true
+  },
+  "required_section_order": [
+    "Title of the invention",
+    "Field / Area of invention",
+    "Prior Patents and Publications from literature",
+    "Summary and background of the invention",
+    "Objectives of invention",
+    "5A. Novelty and Key Advantage",
+    "Working principle of the invention",
+    "Workflow of the invention",
+    "Description of the invention in detail",
+    "Figures Description",
+    "Experimental validation results",
+    "What aspects of the invention need protection",
+    "Detailed aspects requiring protection",
+    "Technology readiness level"
+  ],
+  "numbered_paragraph_sections": [
+    "Working principle of the invention",
+    "Workflow of the invention",
+    "Description of the invention in detail",
+    "Figures Description"
+  ],
+  "paragraph_number_format": "[0001]",
+  "prior_art_columns": [
+    "Patent / Publication / Date (link)",
+    "Core Innovation / Key Description",
+    "Technical Limitations / Gaps Identified",
+    "Relevance to Present Invention"
+  ],
+  "trl_table": {
+    "rows": 4,
+    "columns": 9,
+    "default_level": 4
+  },
+  "end_marker": "--------------------------END OF THE DOCUMENT--------------------------"
+}

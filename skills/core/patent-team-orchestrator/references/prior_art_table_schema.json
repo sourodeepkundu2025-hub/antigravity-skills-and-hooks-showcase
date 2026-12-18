@@ -1,0 +1,32 @@
+{
+  "schema_version": "2.0",
+  "columns": [
+    "Patent / Publication / Date (link)",
+    "Core Innovation / Key Description",
+    "Technical Limitations / Gaps Identified",
+    "Relevance to Present Invention"
+  ],
+  "record_requirements": [
+    "id",
+    "record_type",
+    "publication_number",
+    "title",
+    "publication_date",
+    "url",
+    "verified",
+    "verified_on",
+    "verification_locator",
+    "core_innovation",
+    "specific_gap",
+    "relevance",
+    "claim_ids"
+  ],
+  "allowed_record_types": ["patent-application", "granted-patent", "publication"],
+  "disallowed_claims": [
+    "first ever",
+    "no prior art exists",
+    "clinically proven",
+    "fully validated",
+    "freedom to operate"
+  ]
+}

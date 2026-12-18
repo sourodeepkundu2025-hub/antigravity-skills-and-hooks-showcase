@@ -1,0 +1,4 @@
+interface:
+  display_name: "Universal Task Director"
+  short_description: "Triages any task and compiles an evidence-first team."
+  default_prompt: "Direct this task through the right specialist team and verification gates."

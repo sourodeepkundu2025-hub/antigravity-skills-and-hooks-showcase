@@ -1,0 +1,7 @@
+interface:
+  display_name: "Low-Token Work Team"
+  short_description: "Global USD 100 emergency routing with deep verified reviews"
+  default_prompt: "Use $low-token-work-team to route this non-trivial task through the smallest safe source, model, and verification path; preserve substantive final depth and use the quantum publication deep-review route when relevant."
+
+policy:
+  allow_implicit_invocation: true

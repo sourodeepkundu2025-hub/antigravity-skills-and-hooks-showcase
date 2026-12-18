@@ -1,0 +1,4 @@
+interface:
+  display_name: "Low-resource research mentor"
+  short_description: "Challenge research ideas and plan feasible evidence"
+  default_prompt: "Use $low-resource-research-mentor to develop a source-grounded research question, experiment plan and mentor handoff."

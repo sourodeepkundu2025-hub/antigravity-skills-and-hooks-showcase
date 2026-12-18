@@ -1,0 +1,7 @@
+interface:
+  display_name: "Patent Team Orchestrator"
+  short_description: "Gated patent evidence and IDF-B workflow"
+  default_prompt: "Use $patent-team-orchestrator to convert my research source into a verified patent disclosure project with specialist agents, simulations, figures, and release QA."
+
+policy:
+  allow_implicit_invocation: true

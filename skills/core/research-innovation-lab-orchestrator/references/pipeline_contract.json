@@ -1,0 +1,13 @@
+{
+  "contract_version": "research-innovation-lab/1.0",
+  "engine": "$adaptive-task-orchestrator",
+  "profile": "research-innovation",
+  "stable_id_prefixes": ["RSC", "LIT", "RQ", "GAP", "IDEA", "HYP", "EXP", "RUN", "RES", "NEG", "FIG"],
+  "trust_states": ["quarantined", "extracted", "corroborated", "independently_verified", "human_approved"],
+  "human_checkpoints": ["scope-lock", "idea-selection", "patent-handoff"],
+  "patent_boundary": {
+    "allowed": ["verified literature", "research gaps", "candidate mechanisms", "experiments", "results", "limitations"],
+    "forbidden": ["patent-family search", "patent claims", "patentability conclusion", "freedom-to-operate conclusion", "IDF-B drafting"]
+  },
+  "handoff_output": "work/research_innovation_manifest.json"
+}

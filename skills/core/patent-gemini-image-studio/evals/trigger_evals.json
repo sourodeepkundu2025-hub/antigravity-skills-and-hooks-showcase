@@ -1,0 +1,161 @@
+{
+  "skill_name": "patent-gemini-image-studio",
+  "queries": [
+    {
+      "id": "q01",
+      "split": "train",
+      "should_trigger": true,
+      "query": "Generate a photorealistic studio embodiment image of our DIY smartphone microscope holder for the VIT IDF-B patent disclosure using gemini-api image."
+    },
+    {
+      "id": "q02",
+      "split": "train",
+      "should_trigger": true,
+      "query": "Produce an isometric exploded CAD assembly visual for Patent Figure 2 showing the optical clip-on objective, glass slide stage, diffuser, and LED pod."
+    },
+    {
+      "id": "q03",
+      "split": "train",
+      "should_trigger": true,
+      "query": "Create a formal black-and-white USPTO 37 CFR 1.84 and Indian Patent Office Rule 15 cross-sectional line drawing for our patent apparatus claims."
+    },
+    {
+      "id": "q04",
+      "split": "train",
+      "should_trigger": true,
+      "query": "Render a realistic rural Primary Health Centre point-of-care field workflow embodiment scene for our patent specification, chained from PAT_FIG_01 via -i."
+    },
+    {
+      "id": "q05",
+      "split": "train",
+      "should_trigger": true,
+      "query": "Build a clean mobile application UI embodiment shell for our patent disclosure figures with zero baked-in gibberish text so we can overlay reference numerals."
+    },
+    {
+      "id": "q06",
+      "split": "train",
+      "should_trigger": true,
+      "query": "Audit our figures_patent directory and figure_registry.json for >=1000x600 resolution, zero SHA-256 duplicates, and zero leakage into journal_sota."
+    },
+    {
+      "id": "q07",
+      "split": "train",
+      "should_trigger": true,
+      "query": "Run an offline --dry-run preview of our patent embodiment Gemini image generation commands and write a SHA-256 provenance manifest."
+    },
+    {
+      "id": "q08",
+      "split": "train",
+      "should_trigger": true,
+      "query": "Generate multi-view realistic hardware visuals for our Indian Industrial Design registration and utility patent filing drawings with 100-700 numerals."
+    },
+    {
+      "id": "q09",
+      "split": "train",
+      "should_trigger": false,
+      "query": "Generate Figure 1 architecture diagram for our IEEE Transactions on Medical Imaging Q1 journal manuscript in Overleaf."
+    },
+    {
+      "id": "q10",
+      "split": "train",
+      "should_trigger": false,
+      "query": "Create a 17.40 cm double-column TikZ and Matplotlib vector figure from our frozen benchmark JSON traces for our npj Digital Medicine paper."
+    },
+    {
+      "id": "q11",
+      "split": "train",
+      "should_trigger": false,
+      "query": "Use Gemini image generation to make a glossy graphical abstract for our Elsevier Medical Image Analysis research paper submission."
+    },
+    {
+      "id": "q12",
+      "split": "train",
+      "should_trigger": false,
+      "query": "Render 3x PNG previews of our LaTeX PDF figures in q1-research-foundry and run audit_vector_figures.py with 0% sibling hex overlap."
+    },
+    {
+      "id": "q13",
+      "split": "train",
+      "should_trigger": false,
+      "query": "Plot the BloodMNIST Macro-F1 vs degradation curves and confusion matrix from our experimental CSV logs for our arXiv preprint."
+    },
+    {
+      "id": "q14",
+      "split": "train",
+      "should_trigger": false,
+      "query": "Draft independent and dependent patent claims and India Section 3(k) CRI technical-effect prose for our VIT IDF-B DOCX disclosure."
+    },
+    {
+      "id": "q15",
+      "split": "train",
+      "should_trigger": false,
+      "query": "Transcribe this 20-minute meeting audio MP4 to SRT subtitles using gemini-api transcribe."
+    },
+    {
+      "id": "q16",
+      "split": "train",
+      "should_trigger": false,
+      "query": "Humanize the Turnitin cyan-highlighted Methods paragraphs in our Frontiers LaTeX paper without touching citations."
+    },
+    {
+      "id": "q17",
+      "split": "test",
+      "should_trigger": true,
+      "query": "Use gemini-nano-banana-2.1 at 4K resolution to generate a text-free studio prototype photo for Patent Drawing Sheet 1 under figures_patent/realistic/."
+    },
+    {
+      "id": "q18",
+      "split": "test",
+      "should_trigger": true,
+      "query": "Prepare a formal IPO Rule 15 black-and-white optical schematic base drawing and verify all patent figures pass the 1000x600 and dedup audit."
+    },
+    {
+      "id": "q19",
+      "split": "test",
+      "should_trigger": true,
+      "query": "Refine our exploded mechanical sensor-module patent figure with --previous-interaction-id while keeping pure white background and zero embedded text."
+    },
+    {
+      "id": "q20",
+      "split": "test",
+      "should_trigger": true,
+      "query": "Check that none of our generated patent embodiment PNGs leaked into the sibling manuscript folder and validate figure_registry.json taxonomy coverage."
+    },
+    {
+      "id": "q21",
+      "split": "test",
+      "should_trigger": true,
+      "query": "Generate a point-of-care field workflow embodiment illustration for our Indian patent provisional specification using patent_image_gen.py."
+    },
+    {
+      "id": "q22",
+      "split": "test",
+      "should_trigger": false,
+      "query": "Generate a photorealistic hero schematic via Gemini for our Nature Communications manuscript Figure 1 in manuscript/figures/."
+    },
+    {
+      "id": "q23",
+      "split": "test",
+      "should_trigger": false,
+      "query": "Draw a 4-qubit quantikz2 circuit diagram at 8.40 cm single-column width with >=7.0 pt font for our Frontiers in Quantum Science paper."
+    },
+    {
+      "id": "q24",
+      "split": "test",
+      "should_trigger": false,
+      "query": "Build a Matplotlib reliability diagram and ROC curve from result_registry.json for our biomedical optics journal submission."
+    },
+    {
+      "id": "q25",
+      "split": "test",
+      "should_trigger": false,
+      "query": "Generate an AI illustration for our Overleaf submission_paper/figures folder showing a microscope and neural network."
+    },
+    {
+      "id": "q26",
+      "split": "test",
+      "should_trigger": false,
+      "query": "Run idfb_submission_audit.py on our final VIT IDF-B Word document to verify section order, TRL table, and zero banned draft words."
+    }
+  ]
+}

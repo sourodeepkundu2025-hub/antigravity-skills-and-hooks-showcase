@@ -1,0 +1,3 @@
+interface:
+  display_name: "Quantum Research Expert Team"
+  short_description: "Route QML, Qiskit, PennyLane, IBM QPU, simulator, QUBO, tensor, and quantum-evidence work."

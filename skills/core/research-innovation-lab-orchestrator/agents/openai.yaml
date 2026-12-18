@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Innovation Lab Orchestrator"
+  short_description: "Research gaps, ideas, experiments, and patent handoff"
+  default_prompt: "Use $research-innovation-lab-orchestrator on the attached paper to build a verified literature review, identify defensible research gaps, design and validate new technical ideas, and prepare the patent handoff package."

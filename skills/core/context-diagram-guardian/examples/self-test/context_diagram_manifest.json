@@ -1,0 +1,30 @@
+{
+  "generated_at": "2026-07-30T09:50:33+05:30",
+  "project": "Context Diagram Guardian self-test",
+  "inputs": [
+    "${USER_HOME}\\.codex\\skills\\context-diagram-guardian\\SKILL.md"
+  ],
+  "outputs": [
+    "${USER_HOME}\\.codex\\skills\\context-diagram-guardian\\examples\\self-test\\CONTEXT_DIAGRAM_INDEX.md",
+    "${USER_HOME}\\.codex\\skills\\context-diagram-guardian\\examples\\self-test\\CONTEXT_SOURCE_LEDGER.md",
+    "${USER_HOME}\\.codex\\skills\\context-diagram-guardian\\examples\\self-test\\CONTEXT_RELATION_GRAPH.md",
+    "${USER_HOME}\\.codex\\skills\\context-diagram-guardian\\examples\\self-test\\CONTEXT_MERMAID_AUDIT.md",
+    "${USER_HOME}\\.codex\\skills\\context-diagram-guardian\\examples\\self-test\\CONTEXT_AGENT_BRIEF.md"
+  ],
+  "sources": [
+    {
+      "file": "SKILL.md",
+      "path": "${USER_HOME}\\.codex\\skills\\context-diagram-guardian\\SKILL.md",
+      "headings": 9,
+      "urls": 0,
+      "local_paths": 1,
+      "ado_ids": 0,
+      "jira_keys": 0,
+      "doc_ids": 0,
+      "mermaid_blocks": 0,
+      "secret_pattern": "<REDACTED>"
+    }
+  ],
+  "edge_count": 10,
+  "audit_findings": []
+}

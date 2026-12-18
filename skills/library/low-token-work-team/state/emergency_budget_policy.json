@@ -1,0 +1,19 @@
+{
+  "schema": "low-token-emergency-budget/v1",
+  "window_id": "emergency-100usd-2026-09-02-to-2026-10-02",
+  "starts_at": "2026-09-02T00:00:00+05:30",
+  "ends_at": "2026-10-02T00:00:00+05:30",
+  "hard_limit_usd": 100,
+  "operating_limit_usd": 85,
+  "protected_reserve_usd": 15,
+  "source": "user-stated remaining budget",
+  "financial_source_of_truth": "Provider workspace Usage/Billing",
+  "status": "ACTIVE_UNRECONCILED",
+  "notes": [
+    "This policy controls only calls routed through low-token-work-team.",
+    "Financial routing remains blocked until credits-per-USD and current Billing/Usage are reconciled against a hashed local provider evidence artifact.",
+    "Local artifact hashing proves continuity, not provider authenticity; the user must verify the values against Billing/Usage.",
+    "Reserve requires a separate in-window user approval artifact; a CLI reason alone is insufficient.",
+    "After ends_at, model lanes fail closed until the user supplies a new budget."
+  ]
+}

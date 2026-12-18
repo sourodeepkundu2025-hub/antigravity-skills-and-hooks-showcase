@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Research Innovation Patent Handoff",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "status",
+    "recallable_skill",
+    "source_inventory",
+    "literature_evidence",
+    "gap_ledger",
+    "idea_portfolio",
+    "validation",
+    "limitations",
+    "human_approval",
+    "patent_search_completed",
+    "claims_drafted"
+  ],
+  "properties": {
+    "schema_version": {"const": "research-innovation-handoff/1.0"},
+    "status": {"const": "passed"},
+    "recallable_skill": {"const": "$research-innovation-lab-orchestrator"},
+    "source_inventory": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/artifact"}
+    },
+    "literature_evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/artifact"}
+    },
+    "gap_ledger": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/artifact"}
+    },
+    "idea_portfolio": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/artifact"}
+    },
+    "validation": {
+      "type": "object",
+      "required": ["status", "artifacts"],
+      "properties": {
+        "status": {"type": "string", "pattern": "passed|not_applicable"},
+        "artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/artifact"}
+        }
+      },
+      "additionalProperties": false
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string"}
+    },
+    "human_approval": {
+      "type": "object",
+      "required": [
+        "decision_id",
+        "approver",
+        "approved_at",
+        "scope",
+        "reviewed_artifact_hashes",
+        "verification_method"
+      ],
+      "properties": {
+        "decision_id": {"type": "string", "pattern": "DEC-[A-Za-z0-9-]+"},
+        "approver": {"type": "string", "pattern": "user|owner|patent-counsel"},
+        "approved_at": {"type": "string"},
+        "scope": {"const": "research-to-patent-handoff"},
+        "reviewed_artifact_hashes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "pattern": "[a-f0-9]{64}"}
+        },
+        "verification_method": {"const": "explicit-recorded-approval"}
+      },
+      "additionalProperties": false
+    },
+    "patent_search_completed": {"const": false},
+    "claims_drafted": {"const": false}
+  },
+  "$defs": {
+    "artifact": {
+      "type": "object",
+      "required": ["id", "path", "sha256"],
+      "properties": {
+        "id": {"type": "string", "pattern": "[A-Z]+-[A-Za-z0-9-]+"},
+        "path": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "[a-f0-9]{64}"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

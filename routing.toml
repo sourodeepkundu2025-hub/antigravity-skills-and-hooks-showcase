@@ -1,0 +1,116 @@
+# Generic Declarative Task & Keyword Auto-Routing Template
+# Used by hooks/auto_route_hook.py and hooks/workflow_policy.py
+
+[meta]
+policy_version = "2026-12.karpathy-autoroute-oss"
+advisory_only = true
+description = "Maps prompt intent, workspace context, and keywords to portable skills, agents, and verification gates."
+
+[karpathy]
+skill = "karpathy-guidelines"
+apply_on_intents = ["implement", "diagnose", "plan", "optimize", "review"]
+practices = [
+  "1. Understand before changing (live sources first; state material assumptions)",
+  "2. Simplicity first (reuse existing seams; no speculative frameworks)",
+  "3. Surgical changes (every changed line serves authorized scope; preserve dirty work)",
+  "4. Goal-driven observable checks (reproduce -> regression test -> minimal fix -> rerun)"
+]
+
+[defaults]
+default_agents = 1
+consequential_verifier = "independent-verifier"
+consequential_critic = "adversarial-critic"
+release_gatekeeper = "release-steward"
+
+[remote_guard]
+protected_branches = ["main", "master"]
+gate_skill = "agent-governance"
+gate_agent = "release-steward"
+
+[[routes]]
+id = "optimization-and-autoresearch"
+priority = 95
+workflow = "Bounded single-hypothesis optimization loop"
+keywords = '\b(autoresearch|ablation|hyperparameter|benchmark loop|optimize latency|optimize throughput|improve recall|pareto)\b'
+plugins = ["skills-showcase"]
+skills = ["karpathy-guidelines", "autoresearch"]
+agents = ["research-scientist", "independent-verifier"]
+mcp_tools = []
+risk = "consequential"
+
+[[routes]]
+id = "security-and-governance"
+priority = 92
+workflow = "Pre-delivery security scan and governance verification"
+keywords = '\b(security[- ]scan|threat model|stride|secret scan|hygiene gate|pre[- ]push|governance)\b'
+plugins = ["skills-showcase"]
+skills = ["security-scan", "agent-governance", "delivery-assurance"]
+agents = ["independent-verifier", "adversarial-critic"]
+mcp_tools = []
+risk = "consequential"
+
+[[routes]]
+id = "repo-cartography-and-diagrams"
+priority = 88
+workflow = "Repository mapping, LOC navigation, and grounded architecture diagrams"
+keywords = '\b(repo[- ]cartograph|architecture diagram|context[- ]diagram|codebase map|loc[- ]navigator)\b'
+plugins = ["skills-showcase"]
+skills = ["repo-cartographer", "repo-loc-navigator", "context-diagram-guardian"]
+agents = ["cartographer"]
+mcp_tools = []
+risk = "routine"
+
+[[routes]]
+id = "research-and-publication-craft"
+priority = 85
+workflow = "Empirical research engineering, venue schema mining, and publication figures"
+keywords = '\b(q1 journal|venue schema|paper form|architecture figure|research innovation|low[- ]resource research)\b'
+plugins = ["skills-showcase"]
+skills = ["q1-journal-paper-team", "venue-and-paper-schema-miner", "research-paper-form-extractor", "research-architecture-figures"]
+agents = ["research-scientist", "independent-verifier"]
+mcp_tools = []
+risk = "consequential"
+
+[[routes]]
+id = "quantum-research"
+priority = 84
+workflow = "Quantum circuit mapping, simulation, and evidence-bounded QML workflows"
+keywords = '\b(quantum|qubit|qiskit|pennylane|swap routing|tensor[- ]network|pauli[- ]frame)\b'
+plugins = ["skills-showcase"]
+skills = ["quantum-research-expert-team"]
+agents = ["research-scientist", "independent-verifier"]
+mcp_tools = []
+risk = "consequential"
+
+[[routes]]
+id = "patent-evidence-pipeline"
+priority = 82
+workflow = "Evidence-gated prior-art search, claim charts, and patent figure workflows"
+keywords = '\b(patent|prior[- ]art|claim chart|invention disclosure|idf|uspto|patent drawing)\b'
+plugins = ["skills-showcase"]
+skills = ["patent-team-orchestrator", "patent-gemini-image-studio"]
+agents = ["evidence-librarian", "independent-verifier"]
+mcp_tools = []
+risk = "consequential"
+
+[[routes]]
+id = "multi-agent-orchestration"
+priority = 80
+workflow = "Proportional multi-agent team composition and low-token routing"
+keywords = '\b(team compos|multi[- ]agent|parallel research|low[- ]token|swarm|universal task director|ai[- ]team[- ]bootstrap)\b'
+plugins = ["skills-showcase"]
+skills = ["universal-task-director", "agent-team-composer", "low-token-work-team", "parallel-research-dispatch", "ai-team-bootstrap"]
+agents = ["planner", "independent-verifier"]
+mcp_tools = []
+risk = "consequential"
+
+[[routes]]
+id = "mcp-and-tooling-diagnostics"
+priority = 78
+workflow = "MCP server diagnosis, prompt refinement, and live browser tool factories"
+keywords = '\b(mcp[- ]doctor|mcp server|chrome tool factory|chat[- ]conductor|prompt[- ]workbench)\b|conversation://'
+plugins = ["skills-showcase"]
+skills = ["mcp-doctor", "live-chrome-tool-factory", "chat-conductor", "prompt-workbench"]
+agents = ["implementer"]
+mcp_tools = []
+risk = "routine"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Repo Cartographer"
+  short_description: "Map and explain software repositories deeply"
+  default_prompt: "Use $repo-cartographer to produce a repository cartography report for this codebase."

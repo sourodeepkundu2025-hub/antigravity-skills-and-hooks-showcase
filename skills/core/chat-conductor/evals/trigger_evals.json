@@ -1,0 +1,25 @@
+{
+  "skill_name": "chat-conductor",
+  "queries": [
+    {"id": "tq-01", "split": "train", "should_trigger": true, "query": "Take context from Antigravity conversation 2e85c927-43d2-40bd-8607-98924b2cd334 and give me the next prompt."},
+    {"id": "tq-02", "split": "train", "should_trigger": true, "query": "Read conversation://a1b2c3d4-0000-0000-0000-000000000001, evaluate the last output, and decide whether to continue or reset in a new chat."},
+    {"id": "tq-03", "split": "train", "should_trigger": true, "query": "Use /chat-conductor with /prompt-workbench on my previous Antigravity chat ID and return only the raw next prompt."},
+    {"id": "tq-04", "split": "train", "should_trigger": true, "query": "Inspect transcript.jsonl from my last Antigravity session, check git status, and craft the corrective prompt for the failing test."},
+    {"id": "tq-05", "split": "train", "should_trigger": true, "query": "Act as brain + decision taker + prompt maker for chat 8f4e2a10-1234-5678-9abc-def012345678 based on its last output."},
+    {"id": "tq-06", "split": "train", "should_trigger": true, "query": "Should I continue my long 400-step Antigravity thread or split into a fresh handoff prompt? Here is the conversation ID."},
+    {"id": "tq-07", "split": "train", "should_trigger": false, "query": "Rewrite this rough prompt into a cleaner prompt: review my repo for bugs without editing code."},
+    {"id": "tq-08", "split": "train", "should_trigger": false, "query": "Create a new skill in personal-core with SKILL.md, deterministic graders, and trigger evals."},
+    {"id": "tq-09", "split": "train", "should_trigger": false, "query": "Rename and pin my current Antigravity conversation to 'Gate G-04 QPU telemetry'."},
+    {"id": "tq-10", "split": "train", "should_trigger": false, "query": "Fix the TypeError in src/router.py line 88 and run pytest."},
+    {"id": "tq-11", "split": "train", "should_trigger": false, "query": "Query Personal Brain for what decision we made on our portfolio motion library."},
+    {"id": "tq-12", "split": "train", "should_trigger": false, "query": "Grill me on my rough idea for a CLI expense tracker until the prompt is ready."},
+    {"id": "tq-13", "split": "test", "should_trigger": true, "query": "Look at the last output of Antigravity chat 9c12ab34-5678-4def-9012-3456789abcde and tell me what prompt I should send next."},
+    {"id": "tq-14", "split": "test", "should_trigger": true, "query": "My Antigravity agent is stuck in a loop in conversation://44444444-3333-2222-1111-000000000000 — check its transcript and give me a pivot or reset prompt."},
+    {"id": "tq-15", "split": "test", "should_trigger": true, "query": "Given this Antigravity transcript.jsonl and my current workspace diff, decide if we're done or draft the verification prompt."},
+    {"id": "tq-16", "split": "test", "should_trigger": true, "query": "Compose the next prompt for my ongoing Antigravity conversation ID 7a8b9c0d-1111-2222-3333-444444444444 using /prompt-workbench style."},
+    {"id": "tq-17", "split": "test", "should_trigger": false, "query": "Improve this one-shot prompt I want to paste into a brand new chat: 'write a literature review on QUBO'."},
+    {"id": "tq-18", "split": "test", "should_trigger": false, "query": "Archive all my old Antigravity conversations tagged 'temp'."},
+    {"id": "tq-19", "split": "test", "should_trigger": false, "query": "Run quick_validate.py and benchmark A/B evals on my resume skill."},
+    {"id": "tq-20", "split": "test", "should_trigger": false, "query": "Clone sourodeepkundu2025-hub/evidence-gate-lab and inspect its README."}
+  ]
+}

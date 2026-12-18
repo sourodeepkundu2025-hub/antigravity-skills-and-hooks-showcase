@@ -1,0 +1,3 @@
+display_name: Context Diagram Guardian
+short_description: Verified diagrams for agent handoffs.
+default_prompt: Use this skill to generate source-grounded Mermaid diagrams, relationship ledgers, and agent briefs for a Markdown artifact.

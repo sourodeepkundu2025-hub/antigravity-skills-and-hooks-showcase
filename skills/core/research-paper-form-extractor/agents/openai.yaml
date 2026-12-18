@@ -1,0 +1,6 @@
+interface:
+  display_name: "Research Paper Form Extractor"
+  short_description: "Audit paper form and evidence architecture"
+  default_prompt: "Use $research-paper-form-extractor to legally acquire and deeply study this fixed paper corpus, then produce auditable profiles and a reusable writing blueprint."
+policy:
+  allow_implicit_invocation: true

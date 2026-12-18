@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Team Composer"
+  short_description: "Builds bounded specialist teams from a role catalog."
+  default_prompt: "Compose the smallest strong team for this task."

@@ -1,0 +1,16 @@
+[
+  {
+    "slug": "example-rust-search",
+    "pattern": "\\b(example[- ]rust[- ]search|bm25|hnsw)\\b",
+    "root": "${WORKSPACE_ROOT}/research/example-rust-search",
+    "check_cmd": "cargo test --all-targets",
+    "kb_root": ""
+  },
+  {
+    "slug": "example-python-lab",
+    "pattern": "\\bexample[- ]python[- ]lab\\b",
+    "root": "${WORKSPACE_ROOT}/research/example-python-lab",
+    "check_cmd": "python -B -m pytest -q tests",
+    "kb_root": "${WORKSPACE_ROOT}/.rhf/example-python-lab"
+  }
+]

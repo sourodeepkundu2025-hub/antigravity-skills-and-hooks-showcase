@@ -1,0 +1,5 @@
+interface:
+  display_name: "Venue and Paper Schema Miner"
+  short_description: "Verify venues and mine exemplar paper schemas"
+  default_prompt: "Use $venue-and-paper-schema-miner to build a verified venue and comparator-paper evidence pack for my study."
+  allow_implicit_invocation: true

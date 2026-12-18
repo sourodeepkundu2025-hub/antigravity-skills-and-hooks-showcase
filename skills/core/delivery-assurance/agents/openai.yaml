@@ -1,0 +1,4 @@
+interface:
+  display_name: "Delivery Assurance"
+  short_description: "Verifies evidence, artifacts, UX, and release readiness."
+  default_prompt: "Review this work for evidence, quality, and release readiness."
